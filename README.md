@@ -1,4 +1,4 @@
-# LARA — Intelligent Internal Support Agent | Latram Shop
+# LARA: Intelligent Internal Support Agent | Latram Shop
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-Hugging%20Face%20Spaces-2b6cb0)](https://huggingface.co/spaces/marianunez-data/lara-latram-support)
 [![Evaluation](https://img.shields.io/badge/Evaluation-17%2F18%20PASS%20(94%25)-2f855a)](data/eval/)
@@ -10,7 +10,7 @@ Bilingual (ES/EN) AI agent for internal support at Latram Shop (fictional
 Latin American retailer). It answers policy questions **with citations**, analyzes
 **live sales data** from Google Sheets, generates charts, explains and
 emails an interactive **weekly BI report**, and runs deployed on Hugging
-Face — on free-tier infrastructure.
+Face, on free-tier infrastructure.
 
 **Stack:** LangGraph ReAct · Gemini 3.5 Flash + Groq fallback ·
 multilingual-E5 + Chroma RAG · FastAPI + Gradio · LangSmith · GitHub Actions
@@ -66,12 +66,12 @@ writes or runs code of its own.
 | Reporting | `report_summary` | weekly report figures with their formulas |
 
 The same ten are exposed over MCP (see below), so an external client gets
-exactly the surface the agent has — no more.
+exactly the surface the agent has, no more.
 
 ## Evaluation (LLM-as-judge)
 
-18 gold questions across 5 categories — policy, data, cross-source,
-guardrail and report-explainability — with ground truths recomputed from the
+18 gold questions across 5 categories: policy, data, cross-source,
+guardrail and report-explainability, with ground truths recomputed from the
 dataset and a judge running the same dual-provider stack.
 
 **Latest run: 17/18 PASS (94%).** Every run is committed in `data/eval/`,
@@ -89,13 +89,13 @@ House rule: **deterministic systems get tested, probabilistic systems get
 evaluated.** The report is pure pandas, so it gets a *double computation*:
 `verify_report.py` recalculates revenue, orders, cancellations and return
 requests through a second, independently written code path and asserts both
-agree — a silent formula bug would have to exist twice, identically. The
+agree, a silent formula bug would have to exist twice, identically. The
 agent, being probabilistic, gets the gold set and a judge instead.
 
 ## Robustness testing
 
-A controlled **sabotage test** — six sentinel rows injected into the live
-Sheet — triggered every dormant alert branch (threshold chips, country
+A controlled **sabotage test**, six sentinel rows injected into the live
+Sheet, triggered every dormant alert branch (threshold chips, country
 concentration, repeat-product flag) and surfaced three real bugs, all fixed:
 currency-formatted cells (`$39.99`) breaking numeric parsing, mixed date
 formats between imported and hand-typed rows, and a silent-fallback
@@ -105,7 +105,7 @@ Three more followed. One was caught in production by the error-handling
 UX, which shows users an apology and engineers a `detail:` breadcrumb. One
 appeared while using the agent as a real user: asking for a *list* of
 in-transit order IDs had no matching tool, and the agent correctly refused
-to invent one — closed with a deterministic `list_orders` tool that
+to invent one, closed with a deterministic `list_orders` tool that
 includes order aging. The last came from re-testing the loader against
 hand-typed rows: the same mixed-date-format bug had survived in
 `late_return_requests`, a function the first sweep missed.
@@ -119,7 +119,7 @@ Eight controls, each answering a specific failure mode:
 | Answer only from retrieved passages, with citation | invented policy | system prompt + `search_policies` |
 | Explicit refusal when the answer is not in the corpus | confident fabrication | system prompt; covered by gold questions |
 | Out-of-scope decline (e.g. financial advice) | acting outside its remit | system prompt; covered by gold questions |
-| Fixed, parameterized tools — no generated code executed | arbitrary code execution on the server | `analytics.py` design |
+| Fixed, parameterized tools, no generated code executed | arbitrary code execution on the server | `analytics.py` design |
 | Read-only data access | corrupting the source of truth | tools never write |
 | Mandatory routing to `report_summary` for report questions | recomputing report metrics a different way | system prompt rule |
 | Independent recomputation before the report is emailed | a formula bug shipping to stakeholders | `verify_report.py` gate in CI |
@@ -155,14 +155,14 @@ API for Docker and local runs.
 | Sleep | pauses after ~48h idle, wakes on visit | Hugging Face free-tier behavior |
 | Tokens | ~4,700 median per question (range 3.6k–16.3k) | measured: provider `usage_metadata` in the local log; agrees with LangSmith (190,244 tokens / 35 traces ≈ 5.4k) |
 | Cost per question | $0.0007–$0.012 depending on which provider answers | measured: $0.13 across 35 traced questions |
-| Daily capacity | bounded by free-tier provider quotas; the fallback absorbs bursts | provider quotas — check current docs before quoting |
+| Daily capacity | bounded by free-tier provider quotas; the fallback absorbs bursts | provider quotas, check current docs before quoting |
 | Interaction history | not persisted in the deployed app: the container disk resets, so questions asked there survive only as 14-day traces | Hugging Face free-tier behavior |
-| Charts | 6 chart types (below) | code — the agent never draws arbitrary charts |
+| Charts | 6 chart types (below) | code, the agent never draws arbitrary charts |
 | Knowledge base | 5 PDFs → 252 chunks of 1,000 chars with 150 overlap (15%) | `CHUNK_SIZE` / `CHUNK_OVERLAP` in `config.py`; count from the Chroma collection |
 | Traces | 5k/month, 14-day retention | LangSmith free plan |
 
 **Costs.** The current stack runs on free tiers. Measured spend was $0.13
-across 35 traced questions — extrapolating, roughly **$11/month at 100
+across 35 traced questions, extrapolating, roughly **$11/month at 100
 questions/day**. The per-question cost varies by an order of magnitude
 depending on which provider answers, which is the dual-provider design
 showing up in the bill. Spend scales with traffic, not with data volume:
@@ -182,7 +182,7 @@ visuals freely, which keeps output predictable and reviewable:
 | devoluciones por razón / returns by reason | bars |
 | días de entrega / delivery days | histogram |
 
-Anything outside the catalog maps to the closest available type — a
+Anything outside the catalog maps to the closest available type, a
 "country pie" comes back as bars, which is also the better call at seven
 categories. New chart types are added in `charts.py`.
 
@@ -190,10 +190,10 @@ categories. New chart types are added in `charts.py`.
 
 The agent is **stateless by design**: each question is independent, which
 suits a help-desk workload and keeps answers auditable. It does not
-remember past reports — it recomputes any week from source, so recall is
+remember past reports, it recomputes any week from source, so recall is
 unlimited within the data range.
 
-A **trace** is the full record of one run — the question, every LLM call,
+A **trace** is the full record of one run, the question, every LLM call,
 every tool call with its arguments and output, latency and token counts,
 and the final answer. Traces are what make an answer reconstructable after
 the fact. They are captured in LangSmith and, independently, in a local
@@ -220,7 +220,7 @@ source, verifies every headline figure through an independent code path, and
 emails the interactive report with a link back to the deployed agent. If the
 verification step fails, the email is not sent.
 
-The schedule is a single cron line — any day, any hour — and the recipient is
+The schedule is a single cron line, any day, any hour, and the recipient is
 configuration, not code. **In this public deployment the job is left
 disabled:** a portfolio demo has no team to email, and scheduling mail to a
 personal inbox is not a behaviour worth shipping. Runs shown in the write-up
@@ -250,7 +250,7 @@ Client config (Claude Desktop `claude_desktop_config.json`):
 ```
 
 Transport is stdio, so the client runs on the same machine. Remote access
-would need the HTTP transport plus authentication — deliberately out of scope.
+would need the HTTP transport plus authentication, deliberately out of scope.
 
 ## Maintenance runbook
 
@@ -259,7 +259,7 @@ would need the HTTP transport plus authentication — deliberately out of scope.
 - **Monthly:** run `python -m src.app.evaluate` and commit the result to the
   history; review `pip list --outdated`.
 - **Quarterly:** rotate API keys; re-verify model names against provider
-  docs — models get deprecated, and this project has the scar tissue.
+  docs, models get deprecated, and this project has the scar tissue.
 - **On any provider 404:** list available models via the SDK, check the
   docs, update the environment variable, redeploy.
 
