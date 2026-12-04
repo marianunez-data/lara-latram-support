@@ -292,3 +292,7 @@ multi-turn session memory · optional LLM-narrated executive summary
 grounded in code-computed figures · custom frontend · PDF snapshot attached
 to the report email · voice layer (STT/TTS) on top of the existing `/ask`
 API.
+
+---
+
+**Maria Camila Gonzalez Nuñez** · [GitHub](https://github.com/marianunez-data) · [LinkedIn](https://www.linkedin.com/in/marianunez-data) · [Portfolio](https://marianunez-data.github.io)
