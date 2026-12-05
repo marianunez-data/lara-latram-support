@@ -1,7 +1,7 @@
 """Report self-audit: recompute headline figures via an INDEPENDENT code path
 and assert they match week_metrics(). If both implementations agree, a silent
-formula bug would need to exist twice, identically — the standard 'golden
-check' pattern for certifying deterministic reports.
+formula bug would need to exist twice, identically (the standard 'golden
+check' pattern for certifying deterministic reports).
 
 Usage: python -m src.app.verify_report
 """
@@ -32,9 +32,9 @@ def main() -> None:
         ok &= match
         print(f"{'PASS' if match else 'FAIL'}  {k:<10} report={m[k]}  audit={v}")
     print(
-        "AUDIT OK — report figures independently verified."
+        "AUDIT OK: report figures independently verified."
         if ok
-        else "AUDIT FAILED — investigate before sending."
+        else "AUDIT FAILED: investigate before sending."
     )
     raise SystemExit(0 if ok else 1)
 

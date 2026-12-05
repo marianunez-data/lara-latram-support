@@ -6,6 +6,8 @@ on:
 jobs:
   send-report:
     runs-on: ubuntu-latest
+    env:
+      ORDERS_SOURCE_URL: ${{ secrets.ORDERS_SOURCE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,10 +15,11 @@ jobs:
           python-version: "3.11"
       - name: Install light dependencies (no torch needed for the report)
         run: pip install pandas matplotlib python-dotenv langchain-core
+      - name: Verify report figures
+        run: python -m src.app.verify_report
       - name: Send report
         env:
           REPORT_TO: ${{ secrets.REPORT_TO }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
-          ORDERS_SOURCE_URL: ${{ secrets.ORDERS_SOURCE_URL }}
         run: python -m src.app.weekly_report

@@ -2,7 +2,7 @@
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-Hugging%20Face%20Spaces-2b6cb0)](https://huggingface.co/spaces/marianunez-data/lara-latram-support)
 [![Evaluation](https://img.shields.io/badge/Evaluation-17%2F18%20PASS%20(94%25)-2f855a)](data/eval/)
-[![Python](https://img.shields.io/badge/Python-3.12-3776ab)](https://www.python.org)
+[![Python](https://img.shields.io/badge/Python-3.11-3776ab)](https://www.python.org)
 
 **Try it live:** https://marianunez-data-lara-latram-support.hf.space
 
@@ -25,7 +25,7 @@ flowchart TD
     U[User: web / CLI / API] --> A[LangGraph ReAct agent]
     A --> P[search_policies<br/>RAG over 5 PDFs]
     A --> T[analytics tools x7<br/>live Google Sheet]
-    A --> C[generate_chart<br/>6 chart types]
+    A --> C[generate_chart<br/>7 chart types]
     A --> R[report_summary<br/>weekly report figures]
     A --> L1[Gemini 3.5 Flash]
     L1 -.fallback.-> L2[Groq gpt-oss-120b]
@@ -62,7 +62,7 @@ writes or runs code of its own.
 | | `late_return_requests` | requests filed outside the policy window, with average delay |
 | | `order_lookup` | full record of a single order |
 | | `list_orders` | orders by status and country, with aging in days |
-| Visual | `generate_chart` | six certified chart types, localized ES/EN |
+| Visual | `generate_chart` | seven certified chart types, localized ES/EN |
 | Reporting | `report_summary` | weekly report figures with their formulas |
 
 The same ten are exposed over MCP (see below), so an external client gets
@@ -75,7 +75,7 @@ guardrail and report-explainability, with ground truths recomputed from the
 dataset and a judge running the same dual-provider stack.
 
 **Latest run: 17/18 PASS (94%).** Every run is committed in `data/eval/`,
-showing the progression 67% → 93% → 94% across diagnose-and-fix iterations.
+showing the progression 67% → 94% across diagnose-and-fix iterations.
 A full run takes about 6 minutes.
 
 The remaining failure is a tool-routing miss on the Spanish
@@ -157,7 +157,7 @@ API for Docker and local runs.
 | Cost per question | $0.0007–$0.012 depending on which provider answers | measured: $0.13 across 35 traced questions |
 | Daily capacity | bounded by free-tier provider quotas; the fallback absorbs bursts | provider quotas, check current docs before quoting |
 | Interaction history | not persisted in the deployed app: the container disk resets, so questions asked there survive only as 14-day traces | Hugging Face free-tier behavior |
-| Charts | 6 chart types (below) | code, the agent never draws arbitrary charts |
+| Charts | 7 chart types (below) | code, the agent never draws arbitrary charts |
 | Knowledge base | 5 PDFs → 252 chunks of 1,000 chars with 150 overlap (15%) | `CHUNK_SIZE` / `CHUNK_OVERLAP` in `config.py`; count from the Chroma collection |
 | Traces | 5k/month, 14-day retention | LangSmith free plan |
 
@@ -178,6 +178,7 @@ visuals freely, which keeps output predictable and reviewable:
 | participación por método de pago / payment share | pie with percentages |
 | ventas por mes / monthly sales | line trend |
 | ventas por país / sales by country | bars |
+| ventas por categoría / sales by category | bars |
 | top productos / top products | horizontal bars |
 | devoluciones por razón / returns by reason | bars |
 | días de entrega / delivery days | histogram |
